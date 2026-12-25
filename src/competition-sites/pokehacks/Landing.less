@@ -1,0 +1,251 @@
+@sky: #70C2EB;
+
+// overscrolling past the top of the page shows the body's background color, so we make it the sky color.
+// :has limits the sky color to when the PokeHacks site is on the page, since this css stays loaded after you go
+// back to the main site
+body:has(.PokeHacks) {
+  background-color: @sky;
+}
+
+.PokeHacks {
+  // the tree is from ArMM1998's Zelda-like tilesets, and the ground, clouds and grass tufts are from
+  // Shackhal's Multi Platformer Tileset. both sets are CC0, and we recolored them
+  .field {
+    --scale: 4; // the art pngs are saved at 1x and scaled up 4x here
+    --grass-height: calc((100% - var(--nav-height)) * 0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    // 100svh is the screen height with the phone browser's toolbars showing, so the dialog fits on first load.
+    // the 100vh line is for browsers without svh
+    min-height: max(660px, 100vh);
+    min-height: max(660px, 100svh);
+    padding-top: var(--nav-height);
+    overflow: hidden;
+    background: @sky;
+  }
+
+  // negative delays start each cloud partway through its drift, so the clouds are already
+  // spread across the sky when the page loads
+  .cloud {
+    position: absolute;
+    left: 0;
+    background-size: 100% 100%;
+    animation: cloudDrift steps(480) infinite;
+  }
+  .cloud1 {
+    top: 12%;
+    width: calc(50px * var(--scale));
+    height: calc(18px * var(--scale));
+    background-image: url('./art/cloud-1.png');
+    animation-duration: 120s;
+    animation-delay: -20s;
+  }
+  .cloud2 {
+    top: 6%;
+    width: calc(66px * var(--scale));
+    height: calc(34px * var(--scale));
+    background-image: url('./art/cloud-2.png');
+    animation-duration: 200s;
+    animation-delay: -150s;
+  }
+  .cloud3 {
+    top: 3%;
+    width: calc(98px * var(--scale));
+    height: calc(34px * var(--scale));
+    background-image: url('./art/cloud-3.png');
+    animation-duration: 160s;
+    animation-delay: -90s;
+  }
+
+  // the trees sit 16 art pixels below the top of the grass so the grass tufts overlap the trunks.
+  // the dark strip behind the trunks is the shaded ground under the trees
+  .forest {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--grass-height) - 16px * var(--scale));
+    left: 0;
+    height: calc(54px * var(--scale));
+    background:
+      url('./art/forest.png') left bottom / calc(128px * var(--scale)) auto repeat-x,
+      linear-gradient(#2B542F, #2B542F) left bottom / 100% calc(32px * var(--scale)) no-repeat;
+  }
+  // ground.png is only 64 art pixels tall, so a solid green fill covers the rest of the grass.
+  // the fill starts at ground.png's bottom row so it doesn't fill the gaps between the tufts in its top 12 rows
+  .grass {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: var(--grass-height);
+    background:
+      url('./art/meadow.png') 0 calc(16px * var(--scale)) / calc(256px * var(--scale)) auto repeat-x,
+      url('./art/ground.png') 0 0 / calc(448px * var(--scale)) auto repeat-x,
+      linear-gradient(#418137, #418137) 0 calc(63px * var(--scale)) / 100% 100% no-repeat;
+  }
+
+  .fieldContent {
+    // position: relative makes the title, countdown and interest form paint above the absolutely
+    // positioned clouds, trees and grass, which would otherwise cover them
+    position: relative;
+    flex: 1;
+    display: grid;
+    // the column stays as wide as the content box, so an item wider than the screen overflows on both sides
+    // instead of widening the column and pushing the panels off center
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .kicker {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #283878;
+  }
+
+  // the 8px stroke is centered on each letter's edge and painted under the fill,
+  // so only its outer 4px shows, as an outline
+  .title {
+    font-size: min(10vw, 128px);
+    font-weight: 700;
+    line-height: 1;
+    -webkit-text-stroke: 8px transparent;
+    paint-order: stroke fill;
+    filter: var(--drop-shadow);
+  }
+  // background-clip: text paints the gradient inside the letters and their transparent stroke.
+  // the white fill covers the inside, so the gradient only shows in the outline.
+  // the padding extends the background past the first and last letters so their outline isn't cut off
+  .title .poke {
+    padding: 0 4px;
+    color: var(--white);
+    background: linear-gradient(90deg, var(--accent), #F88030);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .title .ai {
+    color: var(--accent);
+    -webkit-text-stroke-color: #502810;
+  }
+
+  .countdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 24px;
+    margin-top: 16px;
+  }
+  .countdownLabel {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .countdownUnit {
+    display: grid;
+    justify-items: center;
+    min-width: 48px;
+  }
+  .countdownUnit b {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .countdownUnit small {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .interest .cursorLink {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .fieldDialog {
+    // position: relative makes the dialog paint above the clouds, trees and grass, same as .fieldContent
+    position: relative;
+    width: min(960px, calc(100% - 32px));
+    margin: 0 auto 24px;
+  }
+  .dialogMessage {
+    position: relative;
+    padding-right: 36px;
+  }
+  .dialogText {
+    min-height: 2.8em;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+  .typeBox {
+    display: grid;
+  }
+  .typeBox > * {
+    grid-area: 1 / 1;
+  }
+  .typeFull {
+    visibility: hidden;
+  }
+  .dialogArrow {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 28px;
+    height: 16px;
+    background: url('./art/arrow.png') no-repeat;
+    animation: arrowBob 1s steps(2) infinite;
+  }
+
+  @media (max-width: 760px) {
+    .field {
+      --grass-height: calc((100% - var(--nav-height)) * 0.44);
+    }
+    // the grass is a bigger share of the screen here, so the trees sit 34 art pixels into it instead of 16
+    .forest {
+      bottom: calc(var(--grass-height) - 34px * var(--scale));
+    }
+  }
+  @media (max-width: 600px) {
+    // on phones the title grows with the screen width up to 60px, the size the desktop rule gives at 600px wide
+    .title {
+      font-size: min(13.5vw, 60px);
+    }
+    // narrower gaps keep the label and all four numbers on one row down to 401px wide
+    .countdown {
+      column-gap: 16px;
+    }
+  }
+  @media (max-width: 400px) {
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      justify-self: stretch;
+      gap: 4px 8px;
+    }
+    .countdownLabel {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+  }
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes arrowBob {
+  50% {
+    transform: translateY(4px);
+  }
+}

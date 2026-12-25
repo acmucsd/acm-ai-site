@@ -1,0 +1,159 @@
+// each art pixel is 4px on screen, so box sizes are multiples of 4px to line up with the art.
+// colors match how an emulator displays Pokemon Emerald, which puts every rgb channel on a multiple of 8
+.PokeHacks {
+  --font: 'Pixelify Sans', ui-monospace, Menlo, monospace;
+  --ink: #383838;
+  --ink-soft: #686868;
+  --ink-shadow: #D0D0C8;
+  --paper: #F8F8D8;
+  --paper-shade: #D0D0A8;
+  --white: #F8F8F8;
+  --accent: #F86060; // the main site's accent color, rounded to multiples of 8
+  --accent-light: #F89090;
+  --accent-dark: #C84848;
+  // drop-shadow is a filter, so the shadow follows the stepped pixel corners of the frames.
+  // a box-shadow would be a plain rectangle
+  --drop-shadow: drop-shadow(4px 8px 0 rgba(0, 40, 96, 0.25));
+  --nav-height: 80px; // 64px for the logo plus 16px for the bottom frame
+
+  font: 400 18px/1.5 var(--font);
+  color: var(--ink);
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+
+  // the main site sets a font directly on every element, which overrides any font inherited
+  // from .PokeHacks, so we set ours on every element too
+  * {
+    font-family: var(--font);
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  // resets the color, font size, weight, line height and margin the main site sets on every h1 and p
+  h1,
+  p {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+  // scrolling to a section stops it below the fixed nav instead of behind it
+  [id] {
+    scroll-margin-top: var(--nav-height);
+  }
+
+  .pxPanel {
+    border: 16px solid transparent;
+    border-image: url('./art/frame-paper.png') 16 fill / 16px stretch;
+    background: var(--paper) padding-box;
+    filter: var(--drop-shadow);
+  }
+  .pxPanel.dialog {
+    border-image-source: url('./art/frame-dialog.png');
+    background-color: var(--white);
+  }
+
+  .pxBtn {
+    --fill: var(--accent);
+    --light: var(--accent-light);
+    --dark: var(--accent-dark);
+    --text: var(--white);
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    margin: 4px;
+    padding: 0 20px;
+    border: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--dark);
+    white-space: nowrap;
+    color: var(--text);
+    background: var(--fill);
+    // the two inset shadows draw the light and dark bevel, and the four offset shadows
+    // draw a 4px ink outline with notched corners
+    box-shadow:
+      inset -4px -4px 0 var(--dark),
+      inset 4px 4px 0 var(--light),
+      0 -4px 0 var(--ink),
+      0 4px 0 var(--ink),
+      -4px 0 0 var(--ink),
+      4px 0 0 var(--ink);
+    cursor: pointer;
+  }
+  .pxBtn.paper {
+    --fill: var(--paper);
+    --light: var(--white);
+    --dark: var(--paper-shade);
+    --text: var(--ink);
+    text-shadow: 2px 2px 0 var(--ink-shadow);
+  }
+  .pxBtn.small {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  // same specificity as .pxBtn.paper, so this has to come after it in the file
+  // for hover to also change the paper button's fill
+  .pxBtn:hover {
+    --fill: var(--light);
+  }
+  .pxBtn:active {
+    transform: translateY(4px);
+  }
+  .pxBtn:focus-visible {
+    outline: 4px dashed var(--ink);
+    outline-offset: 8px;
+  }
+
+  .cursorLink {
+    position: relative;
+    display: block;
+    padding: 4px 4px 4px 24px;
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+  }
+  .cursorLink::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 16px;
+    height: 28px;
+    background: url('./art/cursor.png') no-repeat;
+    opacity: 0;
+    transform: translateY(-50%);
+  }
+  .cursorLink:hover::before,
+  .cursorLink:focus-visible::before,
+  .cursorLink.active::before {
+    opacity: 1;
+  }
+  // the cursor arrow shows keyboard focus, so the default focus outline is turned off
+  .cursorLink:focus-visible {
+    outline: none;
+  }
+
+  .placeholder {
+    height: 100vh;
+    background: var(--white);
+  }
+
+  @media (max-width: 600px) {
+    font-size: 16px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

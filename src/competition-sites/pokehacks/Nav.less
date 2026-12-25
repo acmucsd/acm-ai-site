@@ -1,0 +1,107 @@
+.PokeHacks {
+  .nav {
+    --inset: 16px;
+    --padding-x: 8px;
+    --width: min(1160px, calc(100% - 2 * var(--inset)));
+    position: fixed;
+    top: 0;
+    // -16px on both sides with auto margins centers the nav in a box 16px wider than the screen
+    // on each side, so once the nav is wide its 16px side frames sit right outside the screen edges
+    right: -16px;
+    left: -16px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: var(--width);
+    height: var(--nav-height);
+    margin: 0 auto;
+    // the bottom frame's top 8px is cream, so the visible cream is 72px tall.
+    // 8px of top padding centers the 56px content box in those 72px
+    padding: 8px var(--padding-x) 0;
+    border: 16px solid transparent;
+    border-top-width: 0;
+    border-image: url('./art/frame-paper.png') 16 fill / 0 16px 16px stretch;
+    background: var(--paper) padding-box;
+    filter: var(--drop-shadow);
+    transition: width 0.2s, padding 0.2s;
+  }
+  // the side padding grows by the same amount the nav widens on each side,
+  // so the logo, links and buttons don't move
+  .nav.wide {
+    width: calc(100% + 32px);
+    padding-inline: calc((100% + 32px - var(--width)) / 2 + var(--padding-x));
+  }
+
+  // 64px is taller than the nav's 56px content box, but the top and bottom 4px of the art
+  // are transparent, so the visible diamond fits the content box exactly
+  .logo {
+    flex: none;
+    display: block;
+    width: 64px;
+    height: 64px;
+    background: url('./art/logo-diamond.png') no-repeat;
+  }
+
+  .navLinks {
+    display: flex;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .navLinks .cursorLink:hover::before {
+    animation: cursorBlink 1s steps(1) infinite;
+  }
+
+  .navRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+  // the .nav prefix makes this more specific than .pxBtn's display: inline-flex,
+  // so the menu button stays hidden on wide screens no matter which css file loads first
+  .nav .menuBtn {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .nav .menuBtn {
+      display: inline-flex;
+    }
+    .navLinks {
+      position: absolute;
+      top: calc(100% + 24px);
+      right: -16px;
+      display: none;
+      flex-direction: column;
+      min-width: 220px;
+      border: 16px solid transparent;
+      border-image: url('./art/frame-paper.png') 16 fill / 16px stretch;
+      background: var(--paper) padding-box;
+      filter: var(--drop-shadow);
+      transition: right 0.2s;
+    }
+    .nav.open .navLinks {
+      display: flex;
+    }
+    // the dropdown is positioned against the nav's padding box, which grows when the nav widens.
+    // this right offset makes up for that, so the dropdown stays in the same spot on screen
+    .nav.wide .navLinks {
+      right: var(--inset);
+    }
+  }
+  @media (max-width: 600px) {
+    .nav {
+      --inset: 8px;
+      --padding-x: 4px;
+    }
+  }
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
