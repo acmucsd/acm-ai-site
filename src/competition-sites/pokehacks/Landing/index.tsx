@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { getCompetitionDetails } from '../../actions/competition';
-import './Landing.less';
+import { getCompetitionDetails } from '../../../actions/competition';
+import './index.less';
 
 const DIALOG =
   'Trainers wanted! Build a bot that drafts a team and battles. Compete with other trainers to see if your bot is the best!';
@@ -18,7 +18,7 @@ export default function Landing({
   competitionName: string;
 }) {
   return (
-    <main id="home" className="field">
+    <main id="home" className="Landing">
       <div className="cloud cloud1" />
       <div className="cloud cloud2" />
       <div className="cloud cloud3" />

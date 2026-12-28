@@ -15,6 +15,9 @@
   // a box-shadow would be a plain rectangle
   --drop-shadow: drop-shadow(4px 8px 0 rgba(0, 40, 96, 0.25));
   --nav-height: 80px; // 64px for the logo plus 16px for the bottom frame
+  // pngs saved at 1x, like the clouds and trees, are drawn at this scale.
+  // the frames, logo, cursor and arrow pngs are saved at 4x already
+  --scale: 4;
 
   font: 400 18px/1.5 var(--font);
   color: var(--ink);
@@ -31,8 +34,9 @@
   *::after {
     box-sizing: border-box;
   }
-  // resets the color, font size, weight, line height and margin the main site sets on every h1 and p
+  // resets the color, font size, weight, line height and margin the main site sets on every h1, h2 and p
   h1,
+  h2,
   p {
     margin: 0;
     font-size: inherit;
@@ -111,13 +115,61 @@
     outline-offset: 8px;
   }
 
+  .pxField {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .pxInput {
+    --edge: var(--ink);
+    // the 4px margin and the 8px taken off the width leave room for the 4px outline
+    // the box-shadow draws outside the box
+    width: calc(100% - 8px);
+    height: 40px;
+    margin: 4px;
+    padding: 0 12px;
+    border: 0;
+    font-size: 18px;
+    color: var(--ink);
+    background: var(--white);
+    // the inset shadow draws a sunken edge along the top and left, and the four offset shadows
+    // draw a 4px outline with notched corners like the buttons
+    box-shadow:
+      inset 4px 4px 0 var(--paper-shade),
+      0 -4px 0 var(--edge),
+      0 4px 0 var(--edge),
+      -4px 0 0 var(--edge),
+      4px 0 0 var(--edge);
+  }
+  .pxInput:focus {
+    --edge: var(--accent-dark);
+    outline: none;
+  }
+  // 16px so the login modal's placeholders fit on phones down to 360px wide. Firefox fades placeholders
+  // by default, so opacity: 1 keeps them the same color as in Chrome
+  .pxInput::placeholder {
+    font-size: 16px;
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  // the border, font size, line height, background and cursor undo the browser's button styles,
+  // so the Close button in the login modal looks like the links next to it
   .cursorLink {
     position: relative;
     display: block;
     padding: 4px 4px 4px 24px;
+    border: 0;
+    font-size: inherit;
     font-weight: 600;
+    line-height: inherit;
     text-decoration: none;
     color: inherit;
+    background: none;
+    cursor: pointer;
   }
   .cursorLink::before {
     content: '';

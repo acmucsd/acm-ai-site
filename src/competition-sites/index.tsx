@@ -26,7 +26,9 @@ export default function CompetitionSite({ siteId, basePath }: { siteId: string; 
   const [state, setState] = useState<SiteState>({ status: 'loading' });
 
   useEffect(() => {
-    setState({ status: 'loading' });
+    // logging in or out reruns this check. a site that's already showing stays on screen
+    // while it runs, so it keeps its state and scroll position instead of flashing the spinner
+    setState((current) => (current.status === 'ready' ? current : { status: 'loading' }));
     getCompetitionSite(siteId, user.loggedIn)
       .then(async ({ visible, competitionName }) => {
         if (!visible) {

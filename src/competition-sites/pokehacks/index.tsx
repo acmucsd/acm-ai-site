@@ -12,8 +12,8 @@ export default function PokeHacksSite({
   competitionName,
   basePath,
 }: SiteProps) {
-  // on the subdomain basePath is empty, and the home page is on the main site's
-  // domain, so the logo link needs the full url
+  // on the subdomain basePath is empty, and the main site's pages are on another
+  // domain, so links to them need the full url
   const mainSite = basePath ? '' : `https://${SITE_DOMAIN}`;
 
   return (

@@ -7,23 +7,20 @@ body:has(.PokeHacks) {
   background-color: @sky;
 }
 
-.PokeHacks {
-  // the tree is from ArMM1998's Zelda-like tilesets, and the ground, clouds and grass tufts are from
-  // Shackhal's Multi Platformer Tileset. both sets are CC0, and we recolored them
-  .field {
-    --scale: 4; // the art pngs are saved at 1x and scaled up 4x here
-    --grass-height: calc((100% - var(--nav-height)) * 0.3);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    // 100svh is the screen height with the phone browser's toolbars showing, so the dialog fits on first load.
-    // the 100vh line is for browsers without svh
-    min-height: max(660px, 100vh);
-    min-height: max(660px, 100svh);
-    padding-top: var(--nav-height);
-    overflow: hidden;
-    background: @sky;
-  }
+// the tree is from ArMM1998's Zelda-like tilesets, and the ground, clouds and grass tufts are from
+// Shackhal's Multi Platformer Tileset. both sets are CC0, and we recolored them
+.PokeHacks .Landing {
+  --grass-height: calc((100% - var(--nav-height)) * 0.3);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  // 100svh is the screen height with the phone browser's toolbars showing, so the dialog fits on first load.
+  // the 100vh line is for browsers without svh
+  min-height: max(660px, 100vh);
+  min-height: max(660px, 100svh);
+  padding-top: var(--nav-height);
+  overflow: hidden;
+  background: @sky;
 
   // negative delays start each cloud partway through its drift, so the clouds are already
   // spread across the sky when the page loads
@@ -37,7 +34,7 @@ body:has(.PokeHacks) {
     top: 12%;
     width: calc(50px * var(--scale));
     height: calc(18px * var(--scale));
-    background-image: url('./art/cloud-1.png');
+    background-image: url('../art/cloud-1.png');
     animation-duration: 120s;
     animation-delay: -20s;
   }
@@ -45,7 +42,7 @@ body:has(.PokeHacks) {
     top: 6%;
     width: calc(66px * var(--scale));
     height: calc(34px * var(--scale));
-    background-image: url('./art/cloud-2.png');
+    background-image: url('../art/cloud-2.png');
     animation-duration: 200s;
     animation-delay: -150s;
   }
@@ -53,7 +50,7 @@ body:has(.PokeHacks) {
     top: 3%;
     width: calc(98px * var(--scale));
     height: calc(34px * var(--scale));
-    background-image: url('./art/cloud-3.png');
+    background-image: url('../art/cloud-3.png');
     animation-duration: 160s;
     animation-delay: -90s;
   }
@@ -67,7 +64,7 @@ body:has(.PokeHacks) {
     left: 0;
     height: calc(54px * var(--scale));
     background:
-      url('./art/forest.png') left bottom / calc(128px * var(--scale)) auto repeat-x,
+      url('../art/forest.png') left bottom / calc(128px * var(--scale)) auto repeat-x,
       linear-gradient(#2B542F, #2B542F) left bottom / 100% calc(32px * var(--scale)) no-repeat;
   }
   // ground.png is only 64 art pixels tall, so a solid green fill covers the rest of the grass.
@@ -79,8 +76,8 @@ body:has(.PokeHacks) {
     left: 0;
     height: var(--grass-height);
     background:
-      url('./art/meadow.png') 0 calc(16px * var(--scale)) / calc(256px * var(--scale)) auto repeat-x,
-      url('./art/ground.png') 0 0 / calc(448px * var(--scale)) auto repeat-x,
+      url('../art/meadow.png') 0 calc(16px * var(--scale)) / calc(256px * var(--scale)) auto repeat-x,
+      url('../art/ground.png') 0 0 / calc(448px * var(--scale)) auto repeat-x,
       linear-gradient(#418137, #418137) 0 calc(63px * var(--scale)) / 100% 100% no-repeat;
   }
 
@@ -199,14 +196,12 @@ body:has(.PokeHacks) {
     bottom: 4px;
     width: 28px;
     height: 16px;
-    background: url('./art/arrow.png') no-repeat;
+    background: url('../art/arrow.png') no-repeat;
     animation: arrowBob 1s steps(2) infinite;
   }
 
   @media (max-width: 760px) {
-    .field {
-      --grass-height: calc((100% - var(--nav-height)) * 0.44);
-    }
+    --grass-height: calc((100% - var(--nav-height)) * 0.44);
     // the grass is a bigger share of the screen here, so the trees sit 34 art pixels into it instead of 16
     .forest {
       bottom: calc(var(--grass-height) - 34px * var(--scale));
