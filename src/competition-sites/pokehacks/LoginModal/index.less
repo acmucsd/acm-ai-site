@@ -1,0 +1,49 @@
+// stops the page behind the modal from scrolling while it's open
+html:has(.PokeHacks .LoginModal[open]) {
+  overflow: hidden;
+}
+
+// 420px fits the title on one line. the max width and height replace the browser's dialog
+// defaults and leave a 16px gap around the modal on small screens
+.PokeHacks .LoginModal {
+  width: 420px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 32px);
+  padding: 8px 12px;
+  color: var(--ink);
+
+  &::backdrop {
+    background: rgba(0, 40, 96, 0.4);
+  }
+
+  .loginForm {
+    display: grid;
+    gap: 12px;
+  }
+  // on phones the title wraps to two lines, and balance keeps them about the same length
+  .loginTitle {
+    font-size: 22px;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  // the main site takes the underline off links, so we put it back to show ACM AI is a link
+  .loginTitle a {
+    text-decoration: underline;
+    color: inherit;
+  }
+  .loginTitle a:hover {
+    color: var(--accent-dark);
+  }
+
+  .loginError {
+    font-size: 16px;
+    color: var(--accent-dark);
+  }
+  .loginForm .pxBtn {
+    justify-content: center;
+  }
+
+  .loginMenu {
+    margin-top: 8px;
+  }
+}

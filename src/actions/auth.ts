@@ -98,7 +98,11 @@ export const tokenGetClaims = (token: string): any => {
   );
 };
 
-export const loginUser = async (data: { username: string; password: string }) => {
+// pass { toast: false } to skip the error toast when the caller shows the error itself
+export const loginUser = async (
+  data: { username: string; password: string },
+  { toast = true } = {}
+) => {
   return new Promise((resolve, reject) => {
     axios
       .post(process.env.REACT_APP_API + '/v1/auth/login', data)
@@ -107,7 +111,7 @@ export const loginUser = async (data: { username: string; password: string }) =>
         resolve(res.data.token);
       })
       .catch((error) => {
-        message.error(error.response?.data?.error?.message ?? 'Login failed');
+        if (toast) message.error(error.response?.data?.error?.message ?? 'Login failed');
         reject(error);
       });
   });
